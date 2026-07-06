@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>WEDDING IMMOBILIEN – Ihr Immobilienmakler im Berliner Wedding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #FBF8F4;
+      --bg-white:   #FFFFFF;
+      --bg-soft:    #F3EDE5;
+      --bg-dark:    #241F1B;
+      --text:       #241F1B;
+      --text-muted: #6E645B;
+      --accent:     #B4552F;      /* terracotta */
+      --accent-dk:  #9A4526;
+      --accent-bg:  #F5E7DF;
+      --border:     #E5DCD1;
+      --serif:      'Spectral', Georgia, serif;
+      --sans:       'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans); color: var(--text); background: var(--bg);
+      line-height: 1.6; font-size: 16px; -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(251,248,244,0.96); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1140px; margin: 0 auto; padding: 0 2rem;
+      height: 72px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { display: flex; flex-direction: column; line-height: 1.15; }
+    .logo-name {
+      font-family: var(--sans); font-size: 1.15rem; font-weight: 600;
+      letter-spacing: 0.08em; color: var(--text);
+    }
+    .logo-sub {
+      font-size: 0.62rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.875rem; font-weight: 400;
+      color: var(--text-muted); transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      font-size: 0.8rem !important; font-weight: 500 !important;
+      color: #fff !important; background: var(--accent);
+      padding: 0.55rem 1.15rem; border-radius: 2px; transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent-dk); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 90vh; display: grid; grid-template-columns: 1.05fr 0.95fr;
+      max-width: 1140px; margin: 0 auto; padding: 0 2rem; align-items: center; gap: 4rem;
+    }
+    .hero-text { padding: 5rem 0; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+    .hero-title {
+      font-family: var(--serif); font-size: clamp(2.4rem, 4.2vw, 3.7rem);
+      font-weight: 400; line-height: 1.12; letter-spacing: -0.01em;
+      color: var(--text); margin-bottom: 1.6rem;
+    }
+    .hero-title em { font-style: italic; color: var(--accent); }
+    .hero-desc {
+      font-size: 1.05rem; color: var(--text-muted); max-width: 470px;
+      margin-bottom: 2.5rem; line-height: 1.75;
+    }
+    .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: #fff; padding: 0.9rem 2rem;
+      font-size: 0.875rem; font-weight: 500; letter-spacing: 0.03em;
+      border: none; border-radius: 2px; cursor: pointer; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent-dk); }
+    .btn-ghost {
+      color: var(--text-muted); font-size: 0.875rem; text-decoration: none;
+      display: flex; align-items: center; gap: 0.4rem; transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--accent); }
+
+    .hero-visual { position: relative; height: 540px; border-radius: 3px; overflow: hidden; }
+    .hero-visual img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    .hero-img-overlay {
+      position: absolute; bottom: 1.75rem; left: 1.75rem; right: 1.75rem;
+      background: rgba(36,31,27,0.82); backdrop-filter: blur(6px);
+      border-radius: 2px; padding: 1.1rem 1.35rem; border-left: 3px solid var(--accent);
+    }
+    .hero-img-overlay strong {
+      display: block; font-family: var(--serif); font-style: italic;
+      font-size: 1rem; font-weight: 400; color: #fff; margin-bottom: 0.15rem;
+    }
+    .hero-img-overlay p {
+      font-size: 0.75rem; color: rgba(255,255,255,0.6);
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    .hero-stats {
+      display: flex; gap: 2.75rem; margin-top: 3rem; padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: var(--serif); font-size: 1.85rem; font-weight: 500;
+      color: var(--accent); line-height: 1; margin-bottom: 0.3rem;
+    }
+    .stat-label { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.03em; }
+
+    /* ── STRIP ── */
+    .strip { background: var(--bg-dark); padding: 1.3rem 2rem; }
+    .strip-inner {
+      max-width: 1140px; margin: 0 auto; display: flex; gap: 3rem;
+      align-items: center; flex-wrap: wrap;
+    }
+    .strip-inner > p {
+      font-size: 0.72rem; color: rgba(255,255,255,0.5); letter-spacing: 0.14em;
+      text-transform: uppercase; white-space: nowrap;
+    }
+    .strip-items { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+    .strip-item {
+      font-size: 0.85rem; color: rgba(255,255,255,0.85);
+      display: flex; align-items: center; gap: 0.55rem;
+    }
+    .strip-item::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+    /* ── SECTIONS ── */
+    .section { max-width: 1140px; margin: 0 auto; padding: 6rem 2rem; }
+    .section-label {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 400; line-height: 1.22; letter-spacing: -0.01em;
+      max-width: 580px; margin-bottom: 1rem;
+    }
+    .section-desc {
+      font-size: 1rem; color: var(--text-muted); max-width: 560px;
+      line-height: 1.75; margin-bottom: 3.5rem;
+    }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border); border: 1px solid var(--border);
+    }
+    .service-card { background: var(--bg-white); padding: 2.5rem 2rem; transition: background 0.2s; }
+    .service-card:hover { background: var(--bg-soft); }
+    .service-icon { width: 34px; height: 34px; margin-bottom: 1.4rem; color: var(--accent); }
+    .service-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; }
+    .service-card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* ── WARUM WIR ── */
+    .why-section { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .why-inner {
+      max-width: 1140px; margin: 0 auto; padding: 6rem 2rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .why-list { display: flex; flex-direction: column; gap: 1.75rem; }
+    .why-item { display: flex; gap: 1.25rem; align-items: flex-start; }
+    .why-num { font-family: var(--serif); font-size: 1.4rem; color: var(--accent); line-height: 1.1; min-width: 2rem; }
+    .why-item h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .why-item p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* ── QUOTE ── */
+    .quote-section { max-width: 900px; margin: 0 auto; padding: 6rem 2rem; text-align: center; }
+    .quote-mark { font-family: var(--serif); font-size: 4rem; color: var(--accent); line-height: 0.5; opacity: 0.4; }
+    .quote-text {
+      font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 400; font-style: italic; line-height: 1.4; color: var(--text); margin: 1.5rem 0;
+    }
+    .quote-attr { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+
+    /* ── KONTAKT CTA ── */
+    .cta-section {
+      max-width: 1140px; margin: 0 auto; padding: 6rem 2rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .cta-text .section-title { max-width: 100%; }
+    .contact-card { background: var(--bg-dark); border-radius: 3px; padding: 2.5rem; }
+    .contact-row {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1.1rem 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .contact-row:last-of-type { border-bottom: none; }
+    .contact-icon { width: 18px; color: var(--accent); margin-top: 2px; flex-shrink: 0; }
+    .contact-info strong {
+      display: block; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 0.25rem;
+    }
+    .contact-info a, .contact-info span { font-size: 0.95rem; color: #fff; text-decoration: none; }
+    .contact-info a:hover { color: var(--accent); }
+    .contact-card .btn-primary { display: block; text-align: center; margin-top: 1.75rem; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--bg-dark); color: rgba(255,255,255,0.55); padding: 3rem 2rem; }
+    .footer-inner {
+      max-width: 1140px; margin: 0 auto; display: flex;
+      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo { font-family: var(--sans); font-weight: 600; letter-spacing: 0.08em; font-size: 1.05rem; color: rgba(255,255,255,0.85); }
+    .footer-links { display: flex; gap: 2rem; list-style: none; }
+    .footer-links a { font-size: 0.8rem; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: rgba(255,255,255,0.85); }
+    .footer-copy {
+      font-size: 0.75rem; width: 100%; padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08); margin-top: 1.5rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; gap: 2rem; min-height: auto; }
+      .hero-text { padding: 3rem 0 1rem; }
+      .hero-visual { height: 300px; }
+      .hero-stats { gap: 1.75rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .cta-section { grid-template-columns: 1fr; gap: 3rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <span class="logo-name">WEDDING IMMOBILIEN</span>
+      <span class="logo-sub">Michael Rost · Immobilienmakler (IHK)</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#warum-wir">Über mich</a></li>
+      <li><a href="#kiez">Der Kiez</a></li>
+      <li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <span class="hero-eyebrow">Immobilienmakler · Berlin-Wedding</span>
+    <h1 class="hero-title">
+      Verkauft, als wäre es<br>
+      <em>mein eigenes.</em>
+    </h1>
+    <p class="hero-desc">
+      Persönlicher Immobilienverkauf im Wedding und ganz Berlin – mit echtem Kiez-Wissen, ehrlicher Beratung und vollem Einsatz von der Bewertung bis zur Schlüsselübergabe.
+    </p>
+    <div class="hero-actions">
+      <a href="#kontakt" class="btn-primary">Kostenlose Wertermittlung</a>
+      <a href="#leistungen" class="btn-ghost">
+        Meine Leistungen
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">2011</div>
+        <div class="stat-label">Makler seit</div>
+      </div>
+      <div>
+        <div class="stat-num">IHK</div>
+        <div class="stat-label">Geprüfter Makler</div>
+      </div>
+      <div>
+        <div class="stat-num">Wedding</div>
+        <div class="stat-label">Ihr Kiez-Experte</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <img
+      src="https://images.unsplash.com/photo-1640432342412-194388323029?w=900&q=85&fit=crop&crop=center"
+      alt="Berliner Altbau-Fassade im Wedding"
+    />
+    <div class="hero-img-overlay">
+      <strong>„Ich verkaufe Ihre Immobilie, als wäre es meine eigene."</strong>
+      <p>Michael Rost · Wedding Immobilien</p>
+    </div>
+  </div>
+</div>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <p>Mein Angebot</p>
+    <div class="strip-items">
+      <span class="strip-item">Verkauf</span>
+      <span class="strip-item">Wertermittlung</span>
+      <span class="strip-item">Vermietung</span>
+      <span class="strip-item">Entrümpelung & Renovierung</span>
+      <span class="strip-item">Eigentumsanteile</span>
+    </div>
+  </div>
+</div>
+
+<!-- LEISTUNGEN -->
+<section id="leistungen">
+  <div class="section">
+    <div class="section-label">Was ich für Sie tue</div>
+    <h2 class="section-title">Alles rund um Ihre Immobilie – aus einer Hand</h2>
+    <p class="section-desc">
+      Vom ersten Wertgutachten bis zur Übergabe kümmere ich mich persönlich um jeden Schritt. Kein Callcenter, kein wechselnder Ansprechpartner – Sie haben immer mich an Ihrer Seite.
+    </p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <h3>Verkauf</h3>
+        <p>Eigentumswohnungen, Häuser und Grundstücke – professionell vermarktet, fair bewertet und zum bestmöglichen Preis verkauft.</p>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+        <h3>Wertermittlung</h3>
+        <p>Eine fundierte, realistische Einschätzung Ihrer Immobilie – auf Basis echter Marktkenntnis aus dem Kiez, nicht aus der Ferne.</p>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/>
+        </svg>
+        <h3>Vermietung</h3>
+        <p>Passende Mieter, sichere Verträge, reibungslose Übergabe – ich finde für Ihre Wohnung den richtigen Nachmieter.</p>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+        </svg>
+        <h3>Entrümpelung & Renovierung</h3>
+        <p>Von besenrein bis bezugsfertig: Ich organisiere Entrümpelung, Renovierung und Endreinigung – damit Ihre Immobilie im besten Licht steht.</p>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <h3>Eigentumsanteile</h3>
+        <p>Auch bei schwierigen oder geteilten Eigentumsverhältnissen finde ich faire Lösungen – partnerschaftlich und diskret.</p>
+      </div>
+      <div class="service-card">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+        <h3>Maklervertrag & Beratung</h3>
+        <p>Transparente Konditionen, klare Absprachen und ehrliche Beratung – Sie wissen jederzeit, woran Sie sind.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WARUM WIR -->
+<div class="why-section" id="warum-wir">
+  <div class="why-inner">
+    <div>
+      <div class="section-label">Warum Wedding Immobilien</div>
+      <h2 class="section-title">Ein Makler, der den Kiez kennt</h2>
+      <p class="section-desc" style="margin-bottom: 0;">
+        Seit 2011 verkaufe ich Immobilien im Wedding und den umliegenden Kiezen. Ich kenne die Straßen, die Preise und die Menschen – und behandle jede Immobilie, als wäre es meine eigene.
+      </p>
+    </div>
+    <div class="why-list">
+      <div class="why-item">
+        <span class="why-num">01</span>
+        <div>
+          <h4>Echtes Kiez-Wissen</h4>
+          <p>In sechs Jahren haben sich die Quadratmeterpreise im Wedding verdoppelt – ich kenne diesen Markt aus erster Hand.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-num">02</span>
+        <div>
+          <h4>Persönlich statt anonym</h4>
+          <p>Sie haben immer mich als Ansprechpartner – keine Warteschleife, kein wechselndes Team.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-num">03</span>
+        <div>
+          <h4>Mehr als Makler-Standard</h4>
+          <p>Entrümpelung, Renovierung, Reinigung – ich gehe weit über das übliche Leistungsspektrum hinaus.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="why-num">04</span>
+        <div>
+          <h4>Betreuung bis zum Schluss</h4>
+          <p>Auch nach dem Verkauf bin ich für Sie da – bis zur letzten Unterlage und Übergabe.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <div class="quote-mark">&ldquo;</div>
+  <p class="quote-text">
+    In sechs Jahren haben sich die Quadratmeterpreise im Wedding verdoppelt. Wer hier verkauft, sollte jemanden an seiner Seite haben, der den Markt wirklich kennt.
+  </p>
+  <div class="quote-attr">Michael Rost · Immobilienmakler (IHK) seit 2011</div>
+</section>
+
+<!-- KIEZ -->
+<div class="strip" id="kiez">
+  <div class="strip-inner" style="justify-content: space-between;">
+    <p style="color:#fff; font-size:0.95rem; text-transform:none; letter-spacing:0;">
+      <strong style="color:var(--accent);">Mein Revier:</strong> Wedding · Gesundbrunnen · Moabit · Reinickendorf · Mitte · Pankow
+    </p>
+    <span class="strip-item" style="color:rgba(255,255,255,0.7); font-size:0.85rem;">Berlinweit ab 500.000 €</span>
+  </div>
+</div>
+
+<!-- KONTAKT CTA -->
+<section id="kontakt">
+  <div class="cta-section">
+    <div class="cta-text">
+      <div class="section-label">Kontakt</div>
+      <h2 class="section-title">Was ist Ihre Immobilie wert?</h2>
+      <p class="section-desc">
+        Ob Verkauf, Vermietung oder einfach eine ehrliche Einschätzung – rufen Sie mich an oder schreiben Sie mir. Die erste Wertermittlung ist kostenlos und unverbindlich.
+      </p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-row">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        <div class="contact-info">
+          <strong>Büro</strong>
+          <span>Seestraße 42, 13353 Berlin</span>
+        </div>
+      </div>
+      <div class="contact-row">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44 2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <div class="contact-info">
+          <strong>Telefon</strong>
+          <a href="tel:+4917639629565">0176 396 295 65</a>
+        </div>
+      </div>
+      <div class="contact-row">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+        </svg>
+        <div class="contact-info">
+          <strong>E-Mail</strong>
+          <a href="mailto:rost@wedding-immobilien.de">rost@wedding-immobilien.de</a>
+        </div>
+      </div>
+      <div class="contact-row">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <div class="contact-info">
+          <strong>Sprechzeiten</strong>
+          <span>Mo–Fr, 10:00–16:00 Uhr</span>
+        </div>
+      </div>
+      <a href="mailto:rost@wedding-immobilien.de" class="btn-primary">Kostenlose Einschätzung anfragen</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">WEDDING IMMOBILIEN</div>
+    <ul class="footer-links">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#kiez">Der Kiez</a></li>
+      <li><a href="#">Impressum</a></li>
+      <li><a href="#">Datenschutz</a></li>
+    </ul>
+    <p class="footer-copy">
+      © 2026 Wedding Immobilien · Michael Rost, Immobilienmakler (IHK) · Seestraße 42, 13353 Berlin
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
